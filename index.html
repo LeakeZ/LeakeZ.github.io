@@ -160,7 +160,7 @@
     });
   }
   function card(p){
-    const btns = [['Code',p.code],['Report',p.report],['Paper',p.paper],['Video',p.video]].filter(b => b[1])
+    const btns = [['Code',p.code],['Report',p.report],['Paper',p.paper],['Video',p.video]].concat(p.links||[]).filter(b => b[1])
       .map(([t,u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('');
     return `<article class="card${p.featured?' featured':''}">
       <div class="meta"><span class="track">${esc(TRACKS[p.track]||'')}</span><span>${esc(p.date||'')}</span></div>
