@@ -87,7 +87,7 @@ const PROJECTS = [
     title: "Integrated Positioning and Communication with Optical RIS (O-RIS NOMA-VLC)",
     track: "wireless",
     featured: true,
-    date: "2025 · PhD, Khalifa University",
+    date: "2025 · PhD, Khalifa University (QS Global ranking 2026 147th",
     summary: "First contribution of my PhD. Derived a closed-form positioning-error bound (Cramér–Rao) for an indoor visible-light system assisted by an optical reconfigurable intelligent surface, then jointly optimised positioning accuracy and multi-user (NOMA) sum rate with a greedy block-coordinate heuristic, built in MATLAB.",
     highlights: [
       "Over 9.5% higher sum rate and over 72% lower positioning error than the system without O-RIS",
@@ -101,7 +101,7 @@ const PROJECTS = [
   {
     title: "Medical Body-Area Networks: IEEE 802.15.6 with UWB",
     track: "wireless",
-    date: "2012–2013 · MSc, University of Oulu",
+    date: "2012–2013 · MSc, University of Oulu, Center for wireless communications (Top 20 Globaly in Wireless communication)",
     summary: "Evaluated the IEEE 802.15.6 MAC user-priority scheme with an ultra-wideband physical layer for a hospital patient wearing seven medical sensors (ECG, EEG, heart sound, temperature and others), compared with random backoff across varying sleep periods.",
     highlights: [
       "About 10,000 lines of C in OPNET Modeler for the MAC/PHY simulation model",
