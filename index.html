@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leake Zegeye Kahsay | Trust & Safety and AI Red Teaming</title>
-<meta name="description" content="Portfolio of Leake Zegeye Kahsay, PhD: Trust & Safety, multilingual generative-AI red teaming, applied ML and wireless research.">
+<title>Leake Zegeye Kahsay | Portfolio</title>
+<meta name="description" content="Portfolio of Leake Zegeye Kahsay, PhD: AI safety and Trust & Safety, wireless and optical communication research, applied ML, and engineering education.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -52,6 +52,15 @@
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
   .skills h4{font-size:15px;margin-bottom:6px;color:var(--navy)}
   .skills p{font-size:15px;color:#2b3448}
+  .desc{font-size:14.5px;color:#2b3448;margin-top:2px}
+  .pubs{list-style:none;counter-reset:p}
+  .pubs li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .pubs li:last-child{border-bottom:0}
+  .pubs a{font-size:13px;margin-left:6px}
+  .plain{margin:12px 0 0 18px;font-size:15px;color:#2b3448}
+  .plain li{margin-bottom:4px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media (max-width:760px){ .two{grid-template-columns:1fr;gap:0} }
   footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   @media (max-width:560px){ .timeline li{grid-template-columns:1fr;gap:2px} header{padding-top:48px} }
 </style>
@@ -71,7 +80,7 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="sub">Independent work and research, newest first.</p>
+      <p class="sub">Research, engineering and programmes across four areas. Use the filters, or link straight to one area (for example <a href="#wireless">#wireless</a>).</p>
       <div class="filters" id="filters"></div>
       <div class="grid" id="grid"></div>
     </div>
@@ -80,12 +89,7 @@
   <section id="skills">
     <div class="wrap">
       <h2>What I bring</h2>
-      <div class="skills" style="margin-top:20px">
-        <div><h4>Trust & Safety</h4><p>Policy enforcement, harmful-content review, escalation and risk signals for Tigrinya and Amharic markets.</p></div>
-        <div><h4>AI red teaming & evaluation</h4><p>Adversarial test design, jailbreak and prompt-injection testing, safety-classifier evaluation, engineer-facing findings.</p></div>
-        <div><h4>Applied ML & data</h4><p>Python, PyTorch, R, MATLAB, SQL (developing); deep reinforcement learning, benchmarking, statistical analysis.</p></div>
-        <div><h4>Languages</h4><p>Tigrinya (native), Amharic (native), English (full professional).</p></div>
-      </div>
+      <div class="skills" id="skillgrid" style="margin-top:20px"></div>
     </div>
   </section>
 
@@ -93,6 +97,27 @@
     <div class="wrap">
       <h2>Experience</h2>
       <ul class="timeline" id="timeline" style="margin-top:16px"></ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <ul class="timeline" id="edu" style="margin-top:16px"></ul>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap two">
+      <div>
+        <h2>Publications</h2>
+        <p class="sub" id="scholarline"></p>
+        <ul class="pubs" id="pubs"></ul>
+      </div>
+      <div>
+        <h2>Service & training</h2>
+        <ul class="plain" id="service"></ul>
+      </div>
     </div>
   </section>
 </main>
@@ -112,8 +137,8 @@
   document.title = SITE.name.replace(', PhD','') + ' | Portfolio';
 
   const topLinks = [
-    ['Projects', '#projects', true],
-    ['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['Email', 'mailto:' + SITE.email],
+    ['Projects', '#projects', true], ['Publications', '#publications'],
+    ['Google Scholar', SITE.scholar], ['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['Email', 'mailto:' + SITE.email],
   ];
   $('toplinks').innerHTML = topLinks.filter(t => t[1]).map(([t,u,p]) =>
     `<a class="btn${p?' primary':''}" href="${esc(u)}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a>`).join('');
@@ -122,13 +147,20 @@
   const used = [...new Set(PROJECTS.map(p => p.track))];
   const filters = [['all','All']].concat(Object.entries(TRACKS).filter(([k]) => used.includes(k)));
   let current = 'all';
+  function fromHash(){
+    const h = location.hash.slice(1);
+    if (TRACKS[h]) { current = h; renderFilters(); renderGrid(); $('projects').scrollIntoView(); }
+  }
   function renderFilters(){
     $('filters').innerHTML = filters.map(([k,v]) =>
       `<button data-k="${k}" aria-pressed="${k===current}">${esc(v)}</button>`).join('');
-    $('filters').querySelectorAll('button').forEach(b => b.onclick = () => { current = b.dataset.k; renderFilters(); renderGrid(); });
+    $('filters').querySelectorAll('button').forEach(b => b.onclick = () => {
+      current = b.dataset.k; renderFilters(); renderGrid();
+      history.replaceState(null, '', current === 'all' ? '#projects' : '#' + current);
+    });
   }
   function card(p){
-    const btns = [['Code',p.code],['Report',p.report],['Paper',p.paper]].filter(b => b[1])
+    const btns = [['Code',p.code],['Report',p.report],['Paper',p.paper],['Video',p.video]].filter(b => b[1])
       .map(([t,u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('');
     return `<article class="card${p.featured?' featured':''}">
       <div class="meta"><span class="track">${esc(TRACKS[p.track]||'')}</span><span>${esc(p.date||'')}</span></div>
@@ -143,10 +175,18 @@
     const list = PROJECTS.filter(p => current==='all' || p.track===current);
     $('grid').innerHTML = list.map(card).join('');
   }
-  renderFilters(); renderGrid();
+  renderFilters(); renderGrid(); fromHash();
+  window.addEventListener('hashchange', fromHash);
 
-  $('timeline').innerHTML = EXPERIENCE.map(([y,r,o]) =>
-    `<li><span class="yr">${esc(y)}</span><div><div class="role">${esc(r)}</div><div class="org">${esc(o)}</div></div></li>`).join('');
+  const tl = rows => rows.map(([y,r,o,d]) =>
+    `<li><span class="yr">${esc(y)}</span><div><div class="role">${esc(r)}</div><div class="org">${esc(o)}</div>${d?`<div class="desc">${esc(d)}</div>`:''}</div></li>`).join('');
+  $('timeline').innerHTML = tl(EXPERIENCE);
+  $('edu').innerHTML = tl(EDUCATION);
+  $('skillgrid').innerHTML = SKILLS.map(([h,p]) => `<div><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('');
+  $('pubs').innerHTML = PUBLICATIONS.map(([c,u]) =>
+    `<li>${esc(c)}${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Link</a>`:''}</li>`).join('');
+  $('scholarline').innerHTML = `Full list and citations on <a href="${esc(SITE.scholar)}" target="_blank" rel="noopener">Google Scholar</a>.`;
+  $('service').innerHTML = SERVICE.map(x => `<li>${esc(x)}</li>`).join('');
 
   $('foot').innerHTML = `© ${new Date().getFullYear()} ${esc(SITE.name)} · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`;
 </script>
