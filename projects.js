@@ -2,8 +2,8 @@
 // EDIT THIS FILE TO UPDATE YOUR PORTFOLIO.
 // To add a project, copy one block below, paste it where it
 // belongs in the list, and change the text.
-// track must be one of: "ai-safety", "wireless", "ml-data", "teaching"
-// (labels: AI safety, T&S & security / Wireless, networks & signal processing / ML & data / Teaching & leadership)
+// track must be one of: "ai-safety", "wireless", "ml-data", "teaching", "vision"
+// (labels: AI safety, T&S & security / Vision, robotics & electronics / Wireless, networks & signal processing / ML & data / Teaching & leadership)
 // Leave a link as "" to hide its button.
 // Extra buttons: links: [["Label", "https://..."], ...]
 // Each track has its own link, e.g. https://leakez.github.io/#wireless
@@ -20,6 +20,7 @@ const SITE = {
 
 const TRACKS = {
   "ai-safety": "AI safety, T&S & security",
+  "vision": "Vision, robotics & electronics",
   "wireless": "Wireless, networks & signal processing",
   "ml-data": "ML & data",
   "teaching": "Teaching & leadership",
@@ -82,12 +83,74 @@ const PROJECTS = [
     paper: "",
   },
 
+  // ---------------- Vision, robotics & electronics ----------------
+  {
+    title: "Face Detection and Matching in Drone Video",
+    track: "vision",
+    date: "2022 · PhD course project, team of four, Khalifa University",
+    summary: "Detected and matched people wearing near-identical clothing in drone video, filmed by day and in the evening, and estimated walking speed. Used pre-trained face embeddings, cosine distance and one-to-one matching.",
+    highlights: [
+      "One labelled 4K clip has 808 frames and about 8,000 face boxes, with a Python script filling in boxes between key frames",
+      "On a 524-frame clip of 10 people it found 35% of faces and matched 20.7% of those correctly; distance, low light and head angle caused most failures",
+      "I took part in every stage, from weeks of filming sessions to the analysis, headshot, code, report and presentation; a more experienced teammate led the early machine-learning work",
+    ],
+    tags: ["Python", "OpenCV", "DeepFace", "LabelMe", "Drone video"],
+    code: "",
+    report: "",
+    paper: "",
+    links: [["Technical notes", "https://github.com/LeakeZ/leakez.github.io/blob/main/project-notes.md#2-face-detection-matching-and-speed-from-drone-video"]],
+  },
+  {
+    title: "Tumour Classification from Ultrasound Images",
+    track: "vision",
+    date: "2021 · PhD course project, Khalifa University",
+    summary: "Classified breast tumours as benign or malignant in 647 public ultrasound images. The pipeline crops each tumour using its supplied mask, measures 23 texture and 2 shape features, and compares a support vector machine with Naive Bayes. Based on another study on 50 images, I moved the method to a new dataset, replaced the cropping step, added the Naive Bayes comparison and wrote a new analysis.",
+    highlights: [
+      "92.4% accuracy, 97.9% specificity and 81.0% sensitivity with leave-one-out cross-validation; Naive Bayes reached 75.1% accuracy",
+      "Main weakness: 40 of 210 malignant tumours were missed, so the next step is to weight that class more heavily",
+    ],
+    tags: ["Image processing", "Texture features", "SVM", "Cross-validation", "MATLAB"],
+    code: "",
+    report: "",
+    paper: "",
+    links: [["Technical notes", "https://github.com/LeakeZ/leakez.github.io/blob/main/project-notes.md#1-tumour-classification-from-ultrasound-images"]],
+  },
+  {
+    title: "Driver Drowsiness and Drone Crop-Monitoring Projects",
+    track: "vision",
+    date: "2019–2020 · Mekelle Institute of Technology",
+    summary: "Two projects on the institute's 2019–20 research and knowledge-transfer list.",
+    highlights: [
+      "Driver drowsiness detection: member of a four-person team led by Filmon Haile, which developed the software. Designed around a dashboard camera, Raspberry Pi and OpenCV, with an alarm when the eyes stay closed; my assigned role was noise reduction and coordinating tests",
+      "Crop monitoring with a drone: principal investigator of a large-scale project. Rented a DJI drone, coordinated the aerial filming and helped with the computer vision work",
+    ],
+    tags: ["Computer vision", "Drones", "Project leadership"],
+    code: "",
+    report: "",
+    paper: "",
+  },
+  {
+    title: "Electronics Lab Repair and Microcontroller Labs",
+    track: "vision",
+    date: "Mekelle Institute of Technology; 2021–2025 · Khalifa University",
+    summary: "Over several summers, worked with fellow instructors to find faults in IC boards and teaching equipment, repair them and restock parts. Later taught ARM Cortex-M0+ labs during my PhD.",
+    highlights: [
+      "Soldering down to 0402 surface-mount parts; used oscilloscopes, signal generators, and spectrum and network analysers",
+      "Cortex-M0+ labs: GPIO, UART, timers, interrupts, ADC/DAC and a 4 × 4 keypad scanner in embedded C",
+    ],
+    tags: ["Fault-finding", "Soldering", "Test equipment", "ARM Cortex-M0+", "Embedded C"],
+    code: "",
+    report: "",
+    paper: "",
+    links: [["Technical notes", "https://github.com/LeakeZ/leakez.github.io/blob/main/project-notes.md#5-electronics-repair-build-and-measurement"]],
+  },
+
   // ---------------- Wireless & signal processing ----------------
   {
     title: "Integrated Positioning and Communication with Optical RIS (O-RIS NOMA-VLC)",
     track: "wireless",
     featured: true,
-    date: "2025 · PhD, Khalifa University (QS Global ranking 2026 147th",
+    date: "2025 · PhD, Khalifa University (QS Global ranking 2026 147th)",
     summary: "First contribution of my PhD. Derived a closed-form positioning-error bound (Cramér–Rao) for an indoor visible-light system assisted by an optical reconfigurable intelligent surface, then jointly optimised positioning accuracy and multi-user (NOMA) sum rate with a greedy block-coordinate heuristic, built in MATLAB.",
     highlights: [
       "Over 9.5% higher sum rate and over 72% lower positioning error than the system without O-RIS",
@@ -101,7 +164,7 @@ const PROJECTS = [
   {
     title: "Medical Body-Area Networks: IEEE 802.15.6 with UWB",
     track: "wireless",
-    date: "2012–2013 · MSc, University of Oulu, Center for wireless communications (Top 20 Globaly in Wireless communication)",
+    date: "2012–2013 · MSc, University of Oulu, Center for wireless communications (Top 20 globally in wireless communication)",
     summary: "Evaluated the IEEE 802.15.6 MAC user-priority scheme with an ultra-wideband physical layer for a hospital patient wearing seven medical sensors (ECG, EEG, heart sound, temperature and others), compared with random backoff across varying sleep periods.",
     highlights: [
       "About 10,000 lines of C in OPNET Modeler for the MAC/PHY simulation model",
@@ -202,7 +265,7 @@ const PROJECTS = [
   },
   {
     title: "Digital Speech Security System",
-    track: "wireless",
+    track: "vision",
     date: "2007 · BSc project, Mekelle Institute of Technology",
     summary: "Five-person final-year project: speech was digitised with pulse-code modulation, encrypted before transmission, then decrypted and converted back to audio at the receiver. Designed and built in hardware on a circuit board.",
     highlights: [],
@@ -217,16 +280,18 @@ const PROJECTS = [
     title: "Deep Reinforcement Learning for Dynamic Optical-RIS Networks",
     track: "ml-data",
     date: "2021–2025 · PhD, Khalifa University",
-    summary: "Second and third PhD contributions. Proximal policy optimisation (PPO) with attention/LSTM layers, curriculum learning and domain randomisation for real-time O-RIS configuration and NOMA power allocation as users move, including simultaneous transmitting-and-reflecting O-RIS and a non-Gaussian noise model. A separate chapter uses double deep Q-learning (DDQN).",
+    summary: "Second and third PhD contributions, in simulation. A proximal policy optimisation (PPO) controller in PyTorch sets 100 reflectors and the NOMA power split in real time as users move, trained with a staged curriculum, domain randomisation and a non-Gaussian noise model. A separate chapter uses double deep Q-learning (DDQN), in MATLAB, for simultaneous transmitting-and-reflecting O-RIS.",
     highlights: [
-      "Benchmarked against genetic-algorithm, particle-swarm and greedy baselines, with ablations and significance testing",
-      "About 2 ms mean decision time (under 3.5 ms at p99), roughly three orders of magnitude faster than GA/PSO",
+      "Met the minimum-rate target in all 50 test layouts, as did genetic-algorithm and particle-swarm search; a greedy rule met it in none",
+      "About 2 ms per decision, against 1.6 s for the genetic algorithm and 3.0 s for particle swarm",
+      "Limit: it failed at the brightest ambient light level, beyond its training range",
       "Two manuscripts drafted from the thesis chapters",
     ],
-    tags: ["Deep RL", "PPO", "PyTorch", "Python", "Experiment pipelines"],
+    tags: ["Deep RL", "PPO", "PyTorch", "Python", "MATLAB"],
     code: "",
     report: "",
     paper: "",
+    links: [["Technical notes", "https://github.com/LeakeZ/leakez.github.io/blob/main/project-notes.md#3-real-time-ai-controller-for-moving-targets"]],
   },
   {
     title: "Ten Years of Vulnerability Reports",
@@ -293,7 +358,7 @@ const PROJECTS = [
   },
   {
     title: "Robot Soccer and Makers Lab",
-    track: "teaching",
+    track: "vision",
     date: "2016–2019 · Mekelle Institute of Technology",
     summary: "Organised the launch seminar and student teams for a national robot-soccer competition under an agreement with iCog Labs, secured university funding for makers-lab equipment, and trained students in Arduino and Raspberry Pi.",
     highlights: ["My team won the national competition; I then organised a local competition"],
@@ -360,9 +425,8 @@ const PROJECTS = [
     highlights: [
       "Built an improved 8051 microcomputer trainer kit for teaching, as a step toward locally made electronics",
       "Soil-moisture-adaptive irrigation using IoT and wireless sensor networks",
-      "Supervised student projects on driver-drowsiness detection with computer vision and drone-based crop monitoring",
     ],
-    tags: ["Embedded systems", "IoT", "Computer vision", "Supervision"],
+    tags: ["Embedded systems", "IoT", "Supervision"],
     code: "",
     report: "",
     paper: "",
@@ -375,6 +439,8 @@ const PROJECTS = [
     highlights: [
       "One of the co-writers of a winning Lacuna Fund proposal (machine-learning datasets) in partnership with Lesan.ai, which carried out the project",
       "Co-PI on a bid for image-based crop disease and pest detection with a mobile app, with partners in Ethiopia and Israel (not funded)",
+      "Co-wrote a design proposal for a QR-code inventory system for Mekelle University: asset tagging, a searchable database and three levels of user access (proposal only)",
+      "Team member on a proposal to find and count wildlife in drone images at Kafta Sheraro National Park, led by a colleague (proposal only)",
       "Co-wrote EU Horizon 2020 proposals, and evaluated other researchers' proposals for Mekelle University funding calls",
     ],
     tags: ["Grant writing", "Budgets", "Funder reporting", "Proposal review"],
@@ -412,7 +478,7 @@ const PROJECTS = [
 const SKILLS = [
   ["AI safety & Trust and Safety", "Policy enforcement, harmful-content review, escalation and risk signals for Tigrinya and Amharic markets; reviewer calibration and onboarding; adversarial test design, prompt-injection testing and safety-classifier evaluation."],
   ["Wireless & optical systems", "Optical wireless / visible-light communication, reconfigurable intelligent surfaces, NOMA, integrated sensing and communication, estimation theory, satellite spectrum monitoring, SDR. MATLAB (5G and Communications Toolboxes), OPNET, ns-3."],
-  ["Applied ML & data", "Python, PyTorch, R, MATLAB, SQL (developing); deep reinforcement learning, benchmarking, ablation and significance testing, experiment pipelines, Git."],
+  ["Applied ML & data", "Python, PyTorch, R, MATLAB, SQL (developing); deep reinforcement learning, benchmarking, image classification, OpenCV, experiment pipelines, Git."],
   ["Teaching & programme leadership", "8+ years teaching engineering, curriculum design and lab teaching; programmes for thousands of students; about US$751K in grant funding across six grants, with funder reporting and audits."],
   ["Languages", "Tigrinya (native), Amharic (native), English (full professional), Finnish and Ge\u2019ez (beginner)."],
 ];
