@@ -11,7 +11,7 @@
 const SITE = {
   name: "Leake Zegeye Kahsay, PhD",
   tagline: "Engineer and researcher. I build and test AI, vision and wireless systems, and find out where they fail.",
-  intro: "I have a PhD in Electrical and Computer Engineering, 8+ years of university teaching, and frontline Trust & Safety experience in Tigrinya and Amharic. Choose the area you are hiring for to see the most relevant work.",
+  intro: "I have a PhD in Electrical and Computer Engineering, 8+ years of university teaching, and frontline Trust & Safety experience in Tigrinya and Amharic.",
   email: "leakezegeye@gmail.com",
   linkedin: "https://www.linkedin.com/in/leakezegeye/",
   github: "https://github.com/LeakeZ",
@@ -175,7 +175,7 @@ const PROJECTS = [
     title: "Tumour Classification from Ultrasound Images",
     track: "vision",
     date: "2021 · PhD course project, Khalifa University",
-    summary: "Classified breast tumours as benign or malignant in 647 public ultrasound images. The pipeline crops each tumour using its supplied mask, measures 23 texture and 2 shape features, and compares a support vector machine with Naive Bayes. Builds, with permission, on a 2018 study of 50 images by other authors ('The Effect of Segmentation Errors on the Classification of Breast Ultrasound Images'). With help from a friend who works in cancer imaging, I moved the method to a new dataset, replaced the cropping step, added the Naive Bayes comparison and wrote a new analysis.",
+    summary: "Classified breast tumours as benign or malignant in 647 public ultrasound images. The pipeline crops each tumour using its supplied mask, measures 23 texture and 2 shape features, and compares a support vector machine with Naive Bayes. Builds from a 2018 study of 50 images by other authors. I moved the method to a new dataset, replaced the cropping step, added the Naive Bayes comparison and wrote a new analysis.",
     highlights: [
       "92.4% accuracy, 97.9% specificity and 81.0% sensitivity with leave-one-out cross-validation; Naive Bayes reached 75.1% accuracy",
       "Main weakness: 40 of 210 malignant tumours were missed, so the next step is to weight that class more heavily",
