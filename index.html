@@ -31,6 +31,15 @@
   .filters button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
   .filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
   .grid{display:grid;gap:18px}
+  .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+  .lane{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+  .lane:hover,.lane:focus-visible{border-color:var(--navy)}
+  .lane strong{display:block;color:var(--navy);margin-bottom:4px}
+  .lane span{font-size:14.5px;color:#2b3448}
+  .more{margin-top:24px}
+  .more button{font:inherit;font-size:15px;font-weight:500;padding:10px 18px;border-radius:6px;border:1px solid var(--navy);background:var(--card);color:var(--navy);cursor:pointer}
+  #filters{margin-top:24px}
+  [hidden]{display:none!important}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
   .card.featured{border-left:4px solid var(--accent)}
   .meta{font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
@@ -68,7 +77,7 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="kicker">Portfolio</div>
+    <div class="kicker" id="kicker">Portfolio</div>
     <h1 id="name"></h1>
     <div class="tagline" id="tagline"></div>
     <p class="intro" id="intro"></p>
@@ -77,12 +86,27 @@
 </header>
 
 <main>
+  <section id="areas">
+    <div class="wrap">
+      <h2>What are you hiring for?</h2>
+      <div class="lanes" id="lanegrid"></div>
+    </div>
+  </section>
+
+  <section id="strengths" hidden>
+    <div class="wrap">
+      <h2>What I bring</h2>
+      <div class="skills" id="strengthgrid" style="margin-top:20px"></div>
+    </div>
+  </section>
+
   <section id="projects">
     <div class="wrap">
-      <h2>Projects</h2>
-      <p class="sub">Research, engineering and programmes across five areas. Use the filters, or link straight to one area (for example <a href="#wireless">#wireless</a>).</p>
-      <div class="filters" id="filters"></div>
+      <h2 id="projhead">Selected projects</h2>
+      <p class="sub" id="projsub"></p>
+      <div class="filters" id="filters" hidden></div>
       <div class="grid" id="grid"></div>
+      <div class="more"><button id="morebtn" type="button"></button></div>
     </div>
   </section>
 
@@ -132,8 +156,6 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   $('name').textContent = SITE.name;
-  $('tagline').textContent = SITE.tagline;
-  $('intro').textContent = SITE.intro;
   document.title = SITE.name.replace(', PhD','') + ' | Portfolio';
 
   const topLinks = [
@@ -146,17 +168,40 @@
   // Filters: only show tracks that have at least one project
   const used = [...new Set(PROJECTS.map(p => p.track))];
   const filters = [['all','All']].concat(Object.entries(TRACKS).filter(([k]) => used.includes(k)));
-  let current = 'all';
+  let current = 'all', lane = null, showAll = false;
+  const byTitle = t => PROJECTS.find(p => p.title === t);
+  const findLane = h => Object.keys(LANES).find(k => k === h || LANES[k].aliases.includes(h)) || null;
+
+  $('lanegrid').innerHTML = Object.entries(LANES).map(([k,l]) =>
+    `<a class="lane" href="#${k}"><strong>${esc(l.label)}</strong><span>${esc(l.headline)}</span></a>`).join('');
+
+  function render(){
+    const l = lane && LANES[lane];
+    $('kicker').innerHTML = l ? `${esc(l.label)} · <a href="#home">All areas</a>` : 'Portfolio';
+    $('tagline').textContent = l ? l.headline : SITE.tagline;
+    $('intro').textContent = l ? l.intro : SITE.intro;
+    $('areas').hidden = !!l;
+    $('strengths').hidden = !l;
+    $('skills').hidden = !!l;
+    if (l) $('strengthgrid').innerHTML = l.strengths.map(([h,p]) => `<div><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('');
+    $('projhead').textContent = showAll ? 'All projects' : 'Selected projects';
+    $('projsub').textContent = showAll ? 'Use the filters to narrow the list.' : '';
+    $('projsub').hidden = !showAll;
+    $('filters').hidden = !showAll;
+    $('morebtn').textContent = showAll ? 'Show selected projects only' : `See all ${PROJECTS.length} projects`;
+    renderFilters(); renderGrid();
+  }
   function fromHash(){
     const h = location.hash.slice(1);
-    if (TRACKS[h]) { current = h; renderFilters(); renderGrid(); $('projects').scrollIntoView(); }
+    const k = findLane(h);
+    if (k || h === 'home' || h === '') { lane = k; showAll = false; current = 'all'; render(); window.scrollTo(0, 0); }
   }
+  $('morebtn').onclick = () => { showAll = !showAll; current = 'all'; render(); $('projects').scrollIntoView(); };
   function renderFilters(){
     $('filters').innerHTML = filters.map(([k,v]) =>
       `<button data-k="${k}" aria-pressed="${k===current}">${esc(v)}</button>`).join('');
     $('filters').querySelectorAll('button').forEach(b => b.onclick = () => {
       current = b.dataset.k; renderFilters(); renderGrid();
-      history.replaceState(null, '', current === 'all' ? '#projects' : '#' + current);
     });
   }
   function card(p){
@@ -172,10 +217,11 @@
     </article>`;
   }
   function renderGrid(){
-    const list = PROJECTS.filter(p => current==='all' || p.track===current);
+    const list = showAll ? PROJECTS.filter(p => current==='all' || p.track===current)
+      : (lane ? LANES[lane].projects : HOME_PROJECTS).map(byTitle).filter(Boolean);
     $('grid').innerHTML = list.map(card).join('');
   }
-  renderFilters(); renderGrid(); fromHash();
+  lane = findLane(location.hash.slice(1)); render();
   window.addEventListener('hashchange', fromHash);
 
   const tl = rows => rows.map(([y,r,o,d]) =>

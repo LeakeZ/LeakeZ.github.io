@@ -6,12 +6,12 @@
 // (labels: AI safety, T&S & security / Vision, robotics & electronics / Wireless, networks & signal processing / ML & data / Teaching & leadership)
 // Leave a link as "" to hide its button.
 // Extra buttons: links: [["Label", "https://..."], ...]
-// Each track has its own link, e.g. https://leakez.github.io/#wireless
+// Lane pages (one per type of job) are in LANES, just above PROJECTS.
 // ============================================================
 const SITE = {
   name: "Leake Zegeye Kahsay, PhD",
-  tagline: "AI safety & Trust and Safety · Wireless & optical systems · Applied ML · Engineering education",
-  intro: "My work mostly focused on bringing engineering to meet people. I test where AI systems fail users in the languages they were not built for, design optimisation and reinforcement-learning methods for optical wireless networks, and build programmes that teach engineering and coding. My path runs from satellite spectrum monitoring and cybersecurity research, through 8+ years teaching engineering at Mekelle University and a PhD in Electrical & Computer Engineering at Khalifa University, to Trust & Safety at Meta, to Data science. Native in Tigrinya and Amharic.",
+  tagline: "Engineer and researcher. I build and test AI, vision and wireless systems, and find out where they fail.",
+  intro: "I have a PhD in Electrical and Computer Engineering, 8+ years of university teaching, and frontline Trust & Safety experience in Tigrinya and Amharic. Choose the area you are hiring for to see the most relevant work.",
   email: "leakezegeye@gmail.com",
   linkedin: "https://www.linkedin.com/in/leakezegeye/",
   github: "https://github.com/LeakeZ",
@@ -25,6 +25,77 @@ const TRACKS = {
   "ml-data": "ML & data",
   "teaching": "Teaching & leadership",
 };
+
+
+// ---------------- LANE PAGES ----------------
+// Each lane is its own landing page, e.g. https://leakez.github.io/#vision
+// strengths: three short points with evidence. projects: exact titles from PROJECTS below, in order.
+// aliases: older links that should open the same page.
+const LANES = {
+  "trust-safety": {
+    label: "Trust & Safety and AI safety",
+    aliases: ["ai-safety"],
+    headline: "I find where AI systems and content policies fail people in Tigrinya and Amharic.",
+    intro: "I have reviewed harmful content on the front line, enforced policy at Meta, and tested whether AI safety holds up outside English.",
+    strengths: [
+      ["Frontline judgement", "Reviewed harmful content for Facebook at Sama, then worked on policy enforcement and risk signals for the Tigrinya and Amharic markets at Meta."],
+      ["Adversarial testing", "Ran 48 tests across English, Amharic and Tigrinya. The model refused 10 of 16 harmful requests in English and none in Tigrinya."],
+      ["Security analysis", "Collected and analysed 38,420 vulnerability reports as a researcher at VTT, published as first author."],
+    ],
+    projects: ["Multilingual Generative-AI Red Teaming", "Ten Years of Vulnerability Reports", "Digital Rights and Resilient Connectivity", "Information Security Awareness Study"],
+  },
+  "dsp-ml": {
+    label: "Signal processing, wireless & ML",
+    aliases: ["wireless", "ml-data"],
+    headline: "I design signal processing and machine learning methods, and test them against simple baselines.",
+    intro: "My PhD combined estimation theory, optimisation and reinforcement learning for indoor optical wireless systems. Before that I worked on satellite monitoring, software radio and wireless sensor networks.",
+    strengths: [
+      ["Signal processing and estimation", "Derived positioning-accuracy limits for an optical wireless system, and built a research-prototype software modem in C#."],
+      ["Machine learning for real-time decisions", "Trained a PyTorch controller that decides in about 2 ms in simulation, against 1.6 s or more for search methods."],
+      ["Careful testing", "Compare every method with simple baselines and report the limits, such as the light level where the controller fails."],
+    ],
+    projects: ["Integrated Positioning and Communication with Optical RIS (O-RIS NOMA-VLC)", "Deep Reinforcement Learning for Dynamic Optical-RIS Networks", "Software-Defined Radio Modem Prototype", "Medical Body-Area Networks: IEEE 802.15.6 with UWB", "Satellite Spectrum Monitoring (Satmon)"],
+  },
+  "vision": {
+    label: "Computer vision, robotics & electronics",
+    aliases: [],
+    headline: "I work with images, sensors and circuit boards, and measure where the system breaks.",
+    intro: "Research and university projects in image classification, drone video and driver monitoring, backed by hands-on electronics and robotics.",
+    strengths: [
+      ["Image and video analysis", "Worked on face detection and matching in drone video, and on tumour classification in 647 ultrasound images."],
+      ["Testing that shows the limits", "Report what was missed as well as what worked, and trace failures to causes such as distance, light and angle."],
+      ["Hands-on hardware", "Repaired lab electronics, taught microcontroller labs, and trained students in Arduino and Raspberry Pi."],
+    ],
+    projects: ["Face Detection and Matching in Drone Video", "Tumour Classification from Ultrasound Images", "Driver Drowsiness and Drone Crop-Monitoring Projects", "Robot Soccer and Makers Lab", "Electronics Lab Repair and Microcontroller Labs"],
+  },
+  "teaching": {
+    label: "Teaching & curriculum design",
+    aliases: [],
+    headline: "I teach engineering and coding through labs, projects and real problems.",
+    intro: "8+ years teaching engineering at Mekelle University, teaching assistant at Khalifa University, and co-founder of a youth coding programme.",
+    strengths: [
+      ["Teaching with labs", "Taught eight engineering courses, with labs in signals and communications, plus ARM microcontroller and MATLAB labs during my PhD."],
+      ["Curriculum design", "Redesigned an introductory course taken across five departments, replacing the final exam with team community projects."],
+      ["Reaching more learners", "Coordinated summer tutorials for 600+ students a year over six years, and co-founded the TigraiCodes Python programme."],
+    ],
+    projects: ["University Engineering Teaching", "TigraiCodes: Youth Coding Programme", "Robot Soccer and Makers Lab", "Global Society of Tigrean Scholars: Summer Tutorials and Conferences"],
+  },
+  "innovation": {
+    label: "Innovation, partnerships & field research",
+    aliases: ["entrepreneurship"],
+    headline: "I connect researchers, companies and communities, and test ideas in the field.",
+    intro: "I ran a university's industry office, co-founded an incubation centre and led engineering projects with communities in Ethiopia.",
+    strengths: [
+      ["Partnerships that deliver", "Built an internship workflow for about 200 students across five departments and brought in a paid solar project from industry."],
+      ["Winning and managing funding", "About US$751K across six grants as PI or Co-PI, with budgets and funder reporting."],
+      ["Field research with users", "Led a team that worked out why a national cooking-oven design was not adopted, then piloted a local alternative."],
+    ],
+    projects: ["Institute\u2013Industry Linkage Office", "Community Engineering: EWB-Mekelle and Technion EDC", "Hanos Incubation and Research Centre", "Water Access Research with the University of Oxford", "Research Proposals and Funding"],
+  },
+};
+
+// Shown first on the home page
+const HOME_PROJECTS = ["Multilingual Generative-AI Red Teaming", "Integrated Positioning and Communication with Optical RIS (O-RIS NOMA-VLC)", "Face Detection and Matching in Drone Video", "Robot Soccer and Makers Lab", "Community Engineering: EWB-Mekelle and Technion EDC"];
 
 const PROJECTS = [
   // ---------------- AI safety ----------------
@@ -92,7 +163,7 @@ const PROJECTS = [
     highlights: [
       "One labelled 4K clip has 808 frames and about 8,000 face boxes, with a Python script filling in boxes between key frames",
       "On a 524-frame clip of 10 people it found 35% of faces and matched 20.7% of those correctly; distance, low light and head angle caused most failures",
-      "I took part in every stage, from weeks of filming sessions to the analysis, headshot, code, report and presentation; a more experienced teammate led the early machine-learning work",
+      "I took part in every stage, from weeks of filming sessions to the analysis, report and presentation; a more experienced teammate led the early machine-learning work",
     ],
     tags: ["Python", "OpenCV", "DeepFace", "LabelMe", "Drone video"],
     code: "",
@@ -104,7 +175,7 @@ const PROJECTS = [
     title: "Tumour Classification from Ultrasound Images",
     track: "vision",
     date: "2021 · PhD course project, Khalifa University",
-    summary: "Classified breast tumours as benign or malignant in 647 public ultrasound images. The pipeline crops each tumour using its supplied mask, measures 23 texture and 2 shape features, and compares a support vector machine with Naive Bayes. Based on another study on 50 images, I moved the method to a new dataset, replaced the cropping step, added the Naive Bayes comparison and wrote a new analysis.",
+    summary: "Classified breast tumours as benign or malignant in 647 public ultrasound images. The pipeline crops each tumour using its supplied mask, measures 23 texture and 2 shape features, and compares a support vector machine with Naive Bayes. Builds, with permission, on a 2018 study of 50 images by other authors ('The Effect of Segmentation Errors on the Classification of Breast Ultrasound Images'). With help from a friend who works in cancer imaging, I moved the method to a new dataset, replaced the cropping step, added the Naive Bayes comparison and wrote a new analysis.",
     highlights: [
       "92.4% accuracy, 97.9% specificity and 81.0% sensitivity with leave-one-out cross-validation; Naive Bayes reached 75.1% accuracy",
       "Main weakness: 40 of 210 malignant tumours were missed, so the next step is to weight that class more heavily",
@@ -121,7 +192,7 @@ const PROJECTS = [
     date: "2019–2020 · Mekelle Institute of Technology",
     summary: "Two projects on the institute's 2019–20 research and knowledge-transfer list.",
     highlights: [
-      "Driver drowsiness detection: member of a four-person team led by Filmon Haile, which developed the software. Designed around a dashboard camera, Raspberry Pi and OpenCV, with an alarm when the eyes stay closed; my assigned role was noise reduction and coordinating tests",
+      "Driver drowsiness detection: member of a four-person team led by a colleague, which developed the software. Designed around a dashboard camera, Raspberry Pi and OpenCV, with an alarm when the eyes stay closed; my assigned role was noise reduction and coordinating tests",
       "Crop monitoring with a drone: principal investigator of a large-scale project. Rented a DJI drone, coordinated the aerial filming and helped with the computer vision work",
     ],
     tags: ["Computer vision", "Drones", "Project leadership"],

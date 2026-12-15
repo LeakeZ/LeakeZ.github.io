@@ -2,19 +2,19 @@
 
 My public portfolio, hosted free on GitHub Pages.
 
-## Add a new project
-1. Open `projects.js` (on GitHub, click the file, then the pencil icon).
-2. Copy one `{ ... },` block in `PROJECTS`, paste it where it belongs, and change the text.
-3. Set `track` to `"ai-safety"`, `"wireless"`, `"ml-data"` or `"teaching"`. Leave a link (`code`, `report`, `paper`, `video`) as `""` to hide its button.
-4. Commit. The site updates within a minute or two.
-
-Skills, experience, education, publications and service are also edited in `projects.js`.
-
-## Links to one area
-Each track has its own link, handy for CVs and cover letters:
-- https://leakez.github.io/#ai-safety
-- https://leakez.github.io/#wireless
-- https://leakez.github.io/#ml-data
+## Pages for each type of job
+- https://leakez.github.io/#trust-safety
+- https://leakez.github.io/#dsp-ml
+- https://leakez.github.io/#vision
 - https://leakez.github.io/#teaching
+- https://leakez.github.io/#innovation
 
-No build step: just `index.html` and `projects.js`.
+Older links (#ai-safety, #wireless, #ml-data) still open the matching page.
+
+## Edit
+Open `projects.js` on GitHub and click the pencil icon.
+- `LANES`: the headline, three strengths and chosen projects for each page. Project titles must match exactly.
+- `HOME_PROJECTS`: the projects shown first on the home page.
+- `PROJECTS`: every project.
+
+No build step: just `index.html`, `projects.js` and `project-notes.md`.
