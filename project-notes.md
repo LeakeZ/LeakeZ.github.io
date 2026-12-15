@@ -8,9 +8,9 @@ For each project, these notes cover what went in, how it worked, what I measured
 
 PhD course project, 2021 | MATLAB | public dataset
 
-**Starting point:** a 2018 study by other authors, *The Effect of Segmentation Errors on the Classification of Breast Ultrasound Images*, used with permission. It tested how cropping errors affect a support vector machine on 50 hospital images. I kept their 25-feature design, texture-feature code, support vector machine setup and scoring function.
+**Starting point:** a 2018 study by other authors tested how cropping errors affect a support vector machine on 50 hospital images. I kept their 25-feature design, texture-feature code, support vector machine setup and scoring function.
 
-**What was new in my project,** done with help from a friend who works in cancer imaging: a different public dataset of 647 images, a new step that crops the tumour from a mask instead of a hand-drawn yellow outline, a Naive Bayes comparison, and a new analysis and report. The 3D confusion-matrix plot uses a function by Zoya Gavrilov.
+**What was new in my project,** a different public dataset of 647 images, a new step that crops the tumour from a mask instead of a hand-drawn yellow outline, a Naive Bayes comparison, and a new analysis and report. The 3D confusion-matrix plot uses a function by Zoya Gavrilov.
 
 ### How it works
 
@@ -47,7 +47,7 @@ Naive Bayes assumes the features are independent. Many texture measures move tog
 
 PhD course project in a team of four, 2022 | Python, OpenCV, LabelMe, DeepFace
 
-**My part:** I took part in every stage, including several weeks of filming sessions as one of the people being recorded, the analysis, the report and the presentation. A more experienced teammate led the early machine-learning work.
+**My part:** I took part in every stage, including several weeks of filming sessions as one of the people being recorded, the analysis, part of the code, the report and the presentation. A more experienced teammate led the early machine-learning work.
 
 ### How it works
 
