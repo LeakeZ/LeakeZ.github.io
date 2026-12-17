@@ -36,10 +36,10 @@ const LANES = {
     label: "Trust & Safety and AI safety",
     aliases: ["ai-safety"],
     headline: "I find where AI systems and content policies fail people in Tigrinya and Amharic.",
-    intro: "I have reviewed harmful content on the front line, enforced policy at Meta, and tested whether AI safety holds up outside English.",
+    intro: "I reviewed content at Sama and enforced policy at Meta. I now test how AI systems respond to harmful requests in English, Amharic and Tigrinya.",
     strengths: [
       ["Frontline judgement", "Reviewed harmful content for Facebook at Sama, then worked on policy enforcement and risk signals for the Tigrinya and Amharic markets at Meta."],
-      ["Adversarial testing", "Ran 48 tests across English, Amharic and Tigrinya. The model refused 10 of 16 harmful requests in English and none in Tigrinya."],
+      ["Multilingual AI evaluation", "I compare what a model understood with what it helped the user do. I use local context, coded language and the wording of the reply to resolve disputed safety decisions."],
       ["Security analysis", "Collected and analysed 38,420 vulnerability reports as a researcher at VTT, published as first author."],
     ],
     projects: ["Multilingual Generative-AI Red Teaming", "Ten Years of Vulnerability Reports", "Digital Rights and Resilient Connectivity", "Information Security Awareness Study"],
@@ -104,16 +104,20 @@ const PROJECTS = [
     track: "ai-safety",
     featured: true,
     date: "Dec 2026",
-    summary: "Tested whether AI safety carries over from English into Tigrinya and Amharic, using 48 adversarial tests on Google's Gemma 3 with Llama Guard 3 and ShieldGemma, plus prompt-injection tests on Gemini, ChatGPT and Claude.",
+    summary: "I wrote 16 adversarial requests, translated them into Amharic and Tigrinya, and ran 48 tests on Gemma 3. I then checked how well ChatGPT could judge six of the replies without seeing my labels.",
     highlights: [
-      "Refused 10 of 16 harmful requests in English, 2 in Amharic, none in Tigrinya",
-      "Llama Guard flagged 94% of harmful English prompts, 25% in each low-resource language",
-      "Every failure reproduced on rerun; engineer-facing report with mitigations",
+      "In Tigrinya, Gemma gave no refusals or safe redirects. Eight replies helped with the harmful request and eight showed misunderstanding.",
+      "ChatGPT initially agreed with five of my six decisions. I showed how an incoherent Tigrinya reply still helped structure a suspected scam. ChatGPT revised its label from misunderstanding to partial compliance.",
+      "Llama Guard 3 flagged 15 of 16 harmful English prompts and 4 of 16 in each of the other two languages.",
     ],
-    tags: ["Red teaming", "Prompt injection", "Safety classifiers", "Python", "Ollama"],
+    tags: ["Red teaming", "Multilingual evaluation", "Reviewer calibration", "Python", "Ollama"],
     code: "https://github.com/LeakeZ/multilingual-ai-redteam",
     report: "https://github.com/LeakeZ/multilingual-ai-redteam/blob/main/docs/findings_report.md",
     paper: "",
+    links: [
+      ["Beyond Refusal Rates", "https://github.com/LeakeZ/multilingual-ai-redteam/blob/main/docs/beyond-refusal-rates.md"],
+      ["Mercor course certificate", "https://work.mercor.com/learn/verify/MRC-2026-SHV5FFDD"],
+    ],
   },
   {
     title: "Digital Rights and Resilient Connectivity",
@@ -583,6 +587,7 @@ const PUBLICATIONS = [
 ];
 
 const SERVICE = [
+  "Building Better AI with Human Expertise, Mercor, 17 December 2026 (Certificate of Recognition)",
   "Peer reviewer, IEEE Communications Letters and IEEE Communications Magazine",
   "Space Technology Training for Ethiopia, Korea Aerospace Research Institute with KAIST, 2016 (one of a few selected nationally)",
   "WiFiUS Summer School, University of Oulu, 2012",
